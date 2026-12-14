@@ -45,6 +45,7 @@ footer a{color:var(--yellow)}
 .item svg,.shot{display:block;width:100%;height:160px;object-fit:cover;background:#cfe6f5;border-radius:8px;margin-bottom:8px}
 h3.group{font-size:1.4rem;margin:18px 0 10px}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div id="offers"></div>
@@ -130,5 +131,6 @@ $("designList").innerHTML=Object.entries(DESIGNS).map(([g,l])=>`<h3 class="group
 document.querySelectorAll(".art").forEach(a=>{const i=new Image();i.className="shot";i.alt=a.dataset.alt;i.onload=()=>a.replaceChildren(i);i.src=a.dataset.img});
 products();showCart();
 </script>
+<script src="theme.js"></script>
 </body>
 </html>

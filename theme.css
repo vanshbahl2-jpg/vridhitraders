@@ -1,0 +1,44 @@
+:root{--blue:#e7c566;--bg:#0f0f10;--ink:#f3ede0;--yellow:#e7c566;--card:#1b1a18;--line:#4a3f24}
+:root{color-scheme:dark}
+nav,.brand,.item{background:var(--card)}
+nav{border-bottom:1px solid var(--line)}
+#offers{background:linear-gradient(90deg,#b8912f,#f0d67a,#b8912f);color:#141210}
+header{padding:110px 5% 90px;background:linear-gradient(90deg,#0b0b0cf2,#0b0b0c80),url(images/showroom1.jpg) center/cover,#1b1710}
+header h1{color:var(--yellow);letter-spacing:1px}
+.pipe{height:3px;background:linear-gradient(90deg,transparent,#e7c566,transparent);box-shadow:none}
+h2::after{content:"";display:block;width:70px;height:3px;background:#e7c566;margin-top:6px}
+.btn,.btn.green{background:#e7c566;color:#141210}
+.tabs .btn{background:transparent;color:#e7c566;border:2px solid #e7c566}
+.tabs .btn.on{background:#e7c566;color:#141210}
+.cats .btn{background:var(--card)!important;color:#e7c566;border:1px solid #e7c566}
+.brand,.item{border:1px solid var(--line);border-radius:14px}
+.item{display:flex;flex-direction:column}
+.item .btn{margin-top:auto}
+.logo{background:#fff;color:#141210;border-radius:10px}
+.item svg,.shot{background:#2a2720}
+.pphoto{height:170px;border-radius:10px;margin-bottom:10px;display:grid;place-items:center;background:linear-gradient(135deg,#2c2618,#161512);color:#e7c566;font:800 2.6rem "Baloo 2";overflow:hidden}
+.pphoto img{width:100%;height:100%;object-fit:cover}
+#order{background:#171511}
+.row{border-color:var(--line)}
+.row button{color:#141210}
+input,textarea{background:#0f0f10;color:var(--ink)}
+footer{background:#080808;color:#f3ede0;border-top:1px solid var(--line)}
+#callbar{display:none}
+@media(max-width:600px){
+ nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+ header{padding:60px 5% 45px}
+ section{padding:32px 4%}
+ h2{font-size:1.6rem}
+ #list,#brandList,#designList .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .item,.brand{padding:10px}
+ .item .btn,.brand .btn{padding:8px 10px;font-size:.9rem;margin:0}
+ .pphoto,.item svg,.shot{height:110px}
+ #callbar{display:inline-block;position:fixed;left:14px;bottom:14px;z-index:6}
+}
+.vt-small{width:34px;height:34px;flex:none}
+.vt-big{display:block;width:110px;height:110px;margin-bottom:14px}
+#welcome{position:fixed;inset:0;z-index:20;background:#000d;display:grid;place-items:center;padding:20px}
+#welcome>div{background:#1b1a18;border:1px solid #e7c566;border-radius:18px;padding:28px;max-width:420px;text-align:center}
+#welcome .vt-big{margin:0 auto 14px}
+#welcome h2::after{margin:8px auto 0}
+#welcome p{margin-bottom:16px}
