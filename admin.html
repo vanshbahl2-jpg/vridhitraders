@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin | Vridhi Traders</title>
+<style>
+body{margin:0;padding:20px;font:17px/1.6 sans-serif;background:#0f0f10;color:#f3ede0;max-width:640px;margin:auto}
+h1,h2{color:#e7c566;margin:14px 0 8px}
+input,select,button{display:block;width:100%;padding:11px;margin:8px 0;font:inherit;border-radius:8px;border:2px solid #e7c566;background:#1b1a18;color:#f3ede0;box-sizing:border-box}
+button{background:#e7c566;color:#141210;font-weight:700;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #4a3f24;padding:8px 0}
+.row span{flex:1}.row button{width:auto;margin:0;padding:6px 12px}
+label{display:flex;gap:8px;align-items:center}label input{width:auto;margin:0}
+#msg{color:#7fe08f;min-height:1.5em}
+</style></head><body>
+<h1>Vridhi Traders admin</h1>
+<div id="login">
+ <p>Paste your GitHub token. It stays only in this browser.</p>
+ <input id="tok" type="password" placeholder="GitHub token" autocomplete="off">
+ <button id="go">Open admin</button>
+</div>
+<div id="panel" hidden>
+ <h2>Plumbers on the site</h2><div id="list"></div>
+ <h2>Add a plumber</h2>
+ <input id="n" placeholder="Name" maxlength="40">
+ <input id="p" type="tel" placeholder="10-digit mobile number" maxlength="10">
+ <input id="a" placeholder="Area, for example Modinagar, up to 10 km" maxlength="60">
+ <label><input id="w" type="checkbox"> This number is on WhatsApp</label>
+ <button id="add">Add to list</button>
+ <button id="save">Save and publish</button>
+ <p id="msg" role="status"></p>
+ <button id="out">Log out</button>
+</div>
+<script>
+const REPO="vanshbahl2-jpg/vridhitraders",FILE="plumbers.json",API="https://api.github.com/repos/"+REPO+"/contents/"+FILE;
+const $=i=>document.getElementById(i);let list=[],sha="",tok="";
+const hd=()=>({Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"});
+const say=t=>$("msg").textContent=t;
+function draw(){
+ $("list").textContent="";
+ list.forEach((p,i)=>{
+  const r=document.createElement("div");r.className="row";
+  const t=document.createElement("span");t.textContent=p.name+", "+p.phone+(p.whatsapp?" (WhatsApp)":"");
+  const w=document.createElement("button");w.textContent=p.whatsapp?"WA off":"WA on";w.onclick=()=>{p.whatsapp=!p.whatsapp;draw()};
+  const d=document.createElement("button");d.textContent="Delete";d.onclick=()=>{if(confirm("Remove "+p.name+"?")){list.splice(i,1);draw()}};
+  r.append(t,w,d);$("list").appendChild(r);
+ });
+}
+async function load(){
+ const r=await fetch(API+"?t="+Date.now(),{headers:hd()});
+ if(!r.ok){say("");alert("Could not open. Check the token.");return false}
+ const j=await r.json();sha=j.sha;
+ list=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))));
+ draw();return true;
+}
+$("go").onclick=async()=>{tok=$("tok").value.trim();if(await load()){try{localStorage.setItem("vtTok",tok)}catch(e){}$("login").hidden=true;$("panel").hidden=false}};
+$("add").onclick=()=>{
+ const n=$("n").value.trim(),p=$("p").value.trim(),a=$("a").value.trim()||"Within 5 to 10 km";
+ if(!n||!/^[6-9][0-9]{9}$/.test(p)){alert("Enter a name and a valid 10-digit number.");return}
+ if(list.some(x=>x.phone===p)){alert("This number is already listed.");return}
+ list.push({name:n,phone:p,whatsapp:$("w").checked,area:a});
+ $("n").value=$("p").value=$("a").value="";$("w").checked=false;draw();say("Added. Press Save and publish.");
+};
+$("save").onclick=async()=>{
+ say("Saving...");
+ const body={message:"update plumbers",sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(list,null,1))))};
+ const r=await fetch(API,{method:"PUT",headers:hd(),body:JSON.stringify(body)});
+ if(r.ok){sha=(await r.json()).content.sha;say("Saved. It shows on the site in 1 to 2 minutes.")}
+ else say("Could not save. Reload this page and try again.");
+};
+$("out").onclick=()=>{try{localStorage.removeItem("vtTok")}catch(e){}location.reload()};
+try{const s=localStorage.getItem("vtTok");if(s){$("tok").value=s;$("go").click()}}catch(e){}
+</script></body></html>

@@ -6,8 +6,6 @@ const PLUMBERS = [
   {name:"Dhruv",    phone:"9897902048", whatsapp:false, area:"Within 5 to 10 km"},
   {name:"Sagar",    phone:"9557097315", whatsapp:false, area:"Within 5 to 10 km"},
   {name:"Vinod",    phone:"7351563518", whatsapp:false, area:"Within 5 to 10 km"},
-  {name : "pinto kumar", phone : "8171737690", whatsapp : false ,area : "within 5 to 10km"}
-  
   // Paste newly approved plumbers above this line.
 ];
 const APPROVAL_NUMBER = "918126960755";
@@ -47,7 +45,9 @@ const APPROVAL_NUMBER = "918126960755";
   const tile=document.createElement("a");tile.className="btn";tile.href="#plumbers";tile.style.setProperty("--c","#087f83");tile.textContent="Find a plumber";
   const cats=document.getElementById("cats");if(cats)cats.appendChild(tile);
 
-  PLUMBERS.forEach(p=>{
+  function render(list){
+  document.getElementById("plist").textContent="";
+  list.forEach(p=>{
     const d=document.createElement("div");
     d.className="plumber";
     const h=document.createElement("h3"); h.textContent=p.name;
@@ -60,7 +60,8 @@ const APPROVAL_NUMBER = "918126960755";
       w.textContent="💬 WhatsApp"; d.append(w);
     }
     document.getElementById("plist").appendChild(d);
-  });
+  })}
+  fetch("plumbers.json?v="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(l=>render(Array.isArray(l)?l:PLUMBERS)).catch(()=>render(PLUMBERS));
 
   const link=document.createElement("a"); link.href="#plumbers"; link.textContent="Plumbers";
   document.querySelector("nav").querySelector("a[href='#shop']").after(link);
