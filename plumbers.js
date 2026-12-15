@@ -56,8 +56,7 @@ const APPROVAL_NUMBER = "918126960755";
   })}
   fetch("plumbers.json?v="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(l=>render(Array.isArray(l)?l:PLUMBERS)).catch(()=>render(PLUMBERS));
 
-  const link=document.createElement("a"); link.href="#plumbers"; link.textContent="Plumbers";
-  document.querySelector("nav").querySelector("a[href='#shop']").after(link);
+  
   const form=document.getElementById("pform");
   document.getElementById("paddbtn").onclick=()=>{form.hidden=!form.hidden};
   form.onsubmit=e=>{
