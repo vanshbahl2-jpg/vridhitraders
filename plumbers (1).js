@@ -1,13 +1,6 @@
 // APPROVED PLUMBERS: only names in this list show on the site.
 // whatsapp: change to true after you confirm the number is on WhatsApp.
-const PLUMBERS = [
-  {name:"Kamal",    phone:"9639765096", whatsapp:false, area:"Within 5 to 10 km"},
-  {name:"Virender", phone:"6396602805", whatsapp:false, area:"Within 5 to 10 km"},
-  {name:"Dhruv",    phone:"9897902048", whatsapp:false, area:"Within 5 to 10 km"},
-  {name:"Sagar",    phone:"9557097315", whatsapp:false, area:"Within 5 to 10 km"},
-  {name:"Vinod",    phone:"7351563518", whatsapp:false, area:"Within 5 to 10 km"},
-  // Paste newly approved plumbers above this line.
-];
+const PLUMBERS = []; // The list now lives in plumbers.json. Use admin.html to change it.
 const APPROVAL_NUMBER = "918126960755";
 
 (function(){
