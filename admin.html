@@ -13,9 +13,13 @@ label{display:flex;gap:8px;align-items:center}label input{width:auto;margin:0}
 </style></head><body>
 <h1>Vridhi Traders admin</h1>
 <div id="login">
- <p>Paste your GitHub token. It stays only in this browser.</p>
+ <div id="first"><p>First time on this device: paste your GitHub token and choose a password for this device.</p>
  <input id="tok" type="password" placeholder="GitHub token" autocomplete="off">
- <button id="go">Open admin</button>
+ <input id="pw1" type="password" placeholder="Choose a password (8 or more characters)" autocomplete="new-password">
+ <button id="go">Open admin</button></div>
+ <div id="again" hidden><p>Enter your password.</p>
+ <input id="pw2" type="password" placeholder="Password" autocomplete="current-password">
+ <button id="unlock">Unlock</button><button id="forget">Forget this device</button></div>
 </div>
 <div id="panel" hidden>
  <h2>Plumbers on the site</h2><div id="list"></div>
@@ -51,7 +55,23 @@ async function load(){
  list=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))));
  draw();return true;
 }
-$("go").onclick=async()=>{tok=$("tok").value.trim();if(await load()){try{localStorage.setItem("vtTok",tok)}catch(e){}$("login").hidden=true;$("panel").hidden=false}};
+const b64=u=>btoa(String.fromCharCode(...u)),unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function key(pw,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function lock(pw,t){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const c=await crypto.subtle.encrypt({name:"AES-GCM",iv},await key(pw,salt),new TextEncoder().encode(t));
+ localStorage.setItem("vtEnc",JSON.stringify({s:b64(salt),i:b64(iv),d:b64(new Uint8Array(c))}))}
+async function unlock(pw){const o=JSON.parse(localStorage.getItem("vtEnc"));
+ const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(o.i)},await key(pw,unb(o.s)),unb(o.d));return new TextDecoder().decode(p)}
+function show(){$("login").hidden=true;$("panel").hidden=false}
+$("go").onclick=async()=>{
+ tok=$("tok").value.trim();const pw=$("pw1").value;
+ if(!tok||pw.length<8){alert("Paste the token and choose a password of 8 or more characters.");return}
+ if(await load()){try{await lock(pw,tok)}catch(e){}show()}};
+$("unlock").onclick=async()=>{
+ try{tok=await unlock($("pw2").value)}catch(e){alert("Wrong password.");return}
+ if(await load())show()};
+$("forget").onclick=()=>{if(confirm("Remove the saved login from this device?")){localStorage.removeItem("vtEnc");location.reload()}};
 $("add").onclick=()=>{
  const n=$("n").value.trim(),p=$("p").value.trim(),a=$("a").value.trim()||"Within 5 to 10 km";
  if(!n||!/^[6-9][0-9]{9}$/.test(p)){alert("Enter a name and a valid 10-digit number.");return}
@@ -66,6 +86,6 @@ $("save").onclick=async()=>{
  if(r.ok){sha=(await r.json()).content.sha;say("Saved. It shows on the site in 1 to 2 minutes.")}
  else say("Could not save. Reload this page and try again.");
 };
-$("out").onclick=()=>{try{localStorage.removeItem("vtTok")}catch(e){}location.reload()};
-try{const s=localStorage.getItem("vtTok");if(s){$("tok").value=s;$("go").click()}}catch(e){}
+$("out").onclick=()=>location.reload();
+try{if(localStorage.getItem("vtEnc")){$("first").hidden=true;$("again").hidden=false}}catch(e){}
 </script></body></html>
