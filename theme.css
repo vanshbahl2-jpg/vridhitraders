@@ -42,3 +42,5 @@ footer{background:#080808;color:#f3ede0;border-top:1px solid var(--line)}
 #welcome .vt-big{margin:0 auto 14px}
 #welcome h2::after{margin:8px auto 0}
 #welcome p{margin-bottom:16px}
+.reveal{opacity:0;transform:translateY(36px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}

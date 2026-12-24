@@ -38,3 +38,16 @@
   document.body.appendChild(w);
   w.querySelector("button").onclick=()=>{w.remove();try{sessionStorage.setItem("vtWelcome","1")}catch(e){}};
 })();
+// Fade and rise as the visitor scrolls down
+(function(){
+  if(!window.IntersectionObserver||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const seen=new IntersectionObserver(list=>list.filter(e=>e.isIntersecting).forEach((e,i)=>{
+    seen.unobserve(e.target);
+    e.target.style.transitionDelay=Math.min(i,5)*90+"ms";
+    e.target.classList.add("in");
+    setTimeout(()=>{e.target.classList.remove("reveal","in");e.target.style.transitionDelay=""},1300);
+  }),{rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll("section h2, section .item, section .brand, section .photo, .cats .btn").forEach(el=>{
+    el.classList.add("reveal");seen.observe(el);
+  });
+})();

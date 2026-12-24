@@ -11,4 +11,9 @@ const DESIGNS = {
   ["Classic one-piece","classic","#ffffff","images/seat1.jpg"],
   ["Square one-piece","boxy","#ffffff","images/seat2.jpg"],
   ["Ivory one-piece","classic","#f3e6c4","images/seat3.jpg"]]
+  ,
+ "Toilets on display in our showroom":[
+  ["CERA Luxe and Kohler toilets","classic","#ffffff","images/showroom-toilets.jpg"],
+  ["Rimless wall-hung toilet","oval","#ffffff","images/rimless-toilet.jpg"]]
 }
+
